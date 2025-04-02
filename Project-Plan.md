@@ -18,9 +18,7 @@
 |7|Annotation|Prokka|.fa|.gff|0:05|6||
 |8|RNA Quality Control|FastQC|.fastq|.html|0:10|7||
 |9|RNA Preprocessing|Trimmomatic|.fastq|.fastq|0:50|8||
-|10|Trimmed RNA Quality Contol|FastQC|.fastq|.html|0:10|||
-|11||||||||
-|12||||||||
+|10|Trimmed RNA Quality Contol|FastQC|.fastq|.html|0:10|9||
+|11|Alignment|BWA|.fa|.sai|0:45|10||
+|12|Differential Expression|Htseq|||7:00|11||
 |13||||||||
-
-*Highest quality assembly will be used for the remainder of the project
