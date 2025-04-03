@@ -1,5 +1,5 @@
 ## Aims
-This project is based off the article by Zhang et al. [RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-017-4299-9). While the aim is not to recreate the study in full, the main goals are as follows:
+This project is based off the article by Zhang et al. [RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-017-4299-9). _Enterococcus faecium_ is a commensal[^1] bacteria found in the human gut, which has been found to cause bloodstream infections in hospital patients (Zhang 2017). While the aim is not to recreate the study in full, the main goals are as follows:
 
 * Assemble genomes for _E. faecium_ genome using both long read (PacBio) and hybrid (Illumina + Nanopore) methods
 * Evaluate and analyse _E. faecium_ genome assemblies using multiple methods in order to identify the highest quality assembly
@@ -49,3 +49,5 @@ Time permitting, additional goals:
 * Create and maintain a metadata file in .csv to document the source of raw data
 * Each major step of the project (Preprocessing, Assembly, Annotation, Mapping, DE) to have a separate subfolder, where the results of the corresponding analyses are output to (maintaining segregation between raw and transformed data)
 * Create a .gitignore file for data and intermediate outputs (.gz, .fastq, .sam, .bam)
+
+[^1]: Commensalism is a relationship between two species where one receives food or other benefits (in this case _E. faecium_) without harming or benefiting the other species
