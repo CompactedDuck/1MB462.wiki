@@ -2,8 +2,8 @@
 This project is based off the article by Zhang et al. [RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-017-4299-9). While the aim is not to recreate the study in full, the main goals are as follows:
 
 * Assemble genomes for _E. faecium_ genome using both long read (PacBio) and hybrid (Illumina + Nanopore) methods
-* Evaluate and analyse _E. faecium_ assemblies to identify the highest quality assembly
-* Identify plasmids in the _E. faecium_ genome
+* Evaluate and analyse _E. faecium_ genome assemblies using multiple methods in order to identify the highest quality assembly
+* Identify plasmids in _E. faecium_
 * Use RNA-Seq data to determine differential gene expression for _E. faecium_ in human serum and rich medium
 
 Time permitting, additional goals:
@@ -16,7 +16,9 @@ Time permitting, additional goals:
 |----|-------|--------|-----|------|-------------------:|------------:|----------------------|
 |Preprocessing|Read Quality Control (PacBio)|FastQC|.fastq|.html|0:10||07/04/25|
 |Preprocessing|Read Quality Control (Nanopore)|FastQC|.fastq|.html|0:10||07/04/25|
+|Preprocessing|Read Quality Control (Illumina)|FastQC|.fastq|.html|0:10||07/04/25|
 |Preprocessing|Read Preprocessing (Illumina)|Trimmomatic|.fastq|.fastq|0:50||07/04/25|
+|Preprocessing|Trimmed Read Quality Control (Illumina)|FastQC|.fastq|.html|0:10||07/04/25|
 |Assembly|Genome Assembly (PacBio)|Canu|.fastq|.fasta|4:30|Preprocessing|07/04/25|
 |Assembly|Genome Assembly (Illumina + Nanopore)|Spades|.fastq|.fastq|2:00|Preprocessing|07/04/25|
 |Assembly|Plasmid Identification||||0:30|Preprocessing|10/4/25|
