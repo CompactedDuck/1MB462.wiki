@@ -1,4 +1,4 @@
-## [Aims](https://tenor.com/en-GB/view/i-have-concepts-of-a-plan-trump-concepts-of-plan-trump-2024-trump-plan-trump-gif-5953680828431656032)
+## Aims
 * Assemble a high quality _E. faecium_ genome using both long read and hybrid methods
 * Use RNA-Seq data to determine differential gene expression for _E. faecium_ in human serum and rich medium
 * 
@@ -27,3 +27,7 @@
 |12|Read Counting|Htseq|||7:00|11|14/05/25|
 |13|Differential Expression|DESeq2|||Unknown|12|21/05/25|
 
+## Data Management
+* Maintain separation of code/scripts and data
+* Output results from analysis to separate folder (maintain segregation between raw and transformed data)
+* Create a .gitignore file for data and intermediate outputs (.gz, .fastq, .sam, .bam)
