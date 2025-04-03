@@ -10,6 +10,7 @@ Time permitting, additional goals:
 * BLAST search to identify antibacterial resistance markers in _E. faecium_
 * Tn-Seq to identify essential genes for _E. faecium_ growth in human serum
 
+<a name="myfootnote1">1</a>: Commensalism is a relationship between two species where one receives food or other benefits (in this case _E. faecium_) without harming or benefiting the other species
 ## Methods
 ### Assembly and Evaluation
 |Step|Process|Software|Input|Output|Estimated Time(H:MM)|Prerequisites|Target Completion Date|
@@ -49,5 +50,3 @@ Time permitting, additional goals:
 * Create and maintain a metadata file in .csv to document the source of raw data
 * Each major step of the project (Preprocessing, Assembly, Annotation, Mapping, DE) to have a separate subfolder, where the results of the corresponding analyses are output to (maintaining segregation between raw and transformed data)
 * Create a .gitignore file for data and intermediate outputs (.gz, .fastq, .sam, .bam)
-
-<a name="myfootnote1">1</a>: Commensalism is a relationship between two species where one receives food or other benefits (in this case _E. faecium_) without harming or benefiting the other species
