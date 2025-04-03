@@ -10,7 +10,7 @@
 |5|Genome Assembly (Illumina + Nanopore)|Spades|.fastq|.fastq|2:00|2, 3||
 |6|Assembly Evaluations*|QUAST, MUMmerplot|.fastq|.tsv, .txt, .html|0:30|4, 5||
 
-*Highest quality assembly will be used for the remainder of the project
+*Highest quality assembly to be used for the remainder of the project
 
 ## Annotation and Mapping
 |Step|Process|Software|Input|Output|Estimated Time(H:MM)|Prerequisites|Target Completion Date|
