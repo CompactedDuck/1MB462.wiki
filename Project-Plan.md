@@ -1,7 +1,7 @@
 ## Aims
 This project is based off the article by Zhang et al. [RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-017-4299-9). While the aim is not to recreate the study in full, the main goals are as follows:
 
-* Assemble genomes for _E. faecium_ genome using both long read and hybrid methods
+* Assemble genomes for _E. faecium_ genome using both long read (PacBio) and hybrid (Illumina + Nanopore) methods
 * Evaluate and analyse _E. faecium_ assemblies to identify the highest quality assembly
 * Identify plasmids in the _E. faecium_ genome
 * Use RNA-Seq data to determine differential gene expression for _E. faecium_ in human serum and rich medium
