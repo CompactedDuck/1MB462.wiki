@@ -14,8 +14,6 @@ Time permitting, additional goals:
 ### Assembly and Evaluation
 |Step|Process|Software|Input|Output|Estimated Time(H:MM)|Prerequisites|Target Completion Date|
 |----|-------|--------|-----|------|-------------------:|------------:|----------------------|
-|Preprocessing|Read Quality Control (PacBio)|FastQC|.fastq|.html|0:10||07/04/25|
-|Preprocessing|Read Quality Control (Nanopore)|FastQC|.fastq|.html|0:10||07/04/25|
 |Preprocessing|Read Quality Control (Illumina)|FastQC|.fastq|.html|0:10||07/04/25|
 |Preprocessing|Read Preprocessing (Illumina)|Trimmomatic|.fastq|.fastq|0:50||07/04/25|
 |Preprocessing|Trimmed Read Quality Control (Illumina)|FastQC|.fastq|.html|0:10||07/04/25|
