@@ -7,7 +7,7 @@
 ||Wrote and submitted script for Illumina+ONT assembly, using SPAdes|
 |10/04/25|SPAdes assembly was completed in 17 minutes, despite lab manual indicating it would take ~2.5 hours. I'll investigate the quality of the assembly and see if any rework is required. It's possible that the trimming parameters were overzealous.|
 ||Downloaded reference genome for E. faecium from NCBI https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_900447735.1/ to use for evaluating assembly|
-||Wrote and submitted scripts for QUAST and MUMmerplot evaluation of assemblies. rsync'd results (images, .html, .pdf locally)|
+||Wrote and submitted scripts for QUAST and MUMmerplot evaluation of assemblies. rsync'd results (images, .html, .pdf) locally|
 ||PacBio assembly seems to come out on top in terms of quality measures, although neither look too hot when compared to the reference genome; PacBio has one large contig that matches the result of the paper (chromosomal genome). Although maybe this is expected as it's a long read method|
 ||Still need to BLAST the remaining contigs from PacBio to identify plasmids|
 
