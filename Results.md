@@ -31,3 +31,20 @@ Total length (>= 10000 bp) | 3097566 | 3113685
 Total length (>= 50000 bp) | 2957484 | 3050171
 
 Neither of these assemblies are perfect, but the PacBio assembly has a contig that roughly corresponds to the length of the _E. faecium_ genome, which is what we will use going forward.
+
+## BLAST Results (Plasmids)
+The PacBio Contig file contained 10 contigs of varying sizes (The first and largest of which is the bacterial chromosome). The remaining contigs were searched against the NCBI database using BLAST nt. 
+
+Contig |Query Size| BLAST Result (E. faecium, strain E745)| Accession | Percent Identity | E. value 
+---|---|---|---|---|---
+Tig 2|195kb| Plasmid 1| [CP014530.1](https://www.ncbi.nlm.nih.gov/nucleotide/CP014530.1?report=genbank&log$=nucltop&blast_rank=2&RID=0F2HSM6T013)| 99.79 | 0.0
+Tig 3|30.5kb|Plasmid 5|[CP014534.1](https://www.ncbi.nlm.nih.gov/nucleotide/CP014534.1?report=genbank&log$=nucltop&blast_rank=1&RID=0F4M8FWY016)| 99.75 | 0.0
+Tig 4|14.7kb|Plasmid 1|[CP014530.1](https://www.ncbi.nlm.nih.gov/nucleotide/CP014530.1?report=genbank&log$=nucltop&blast_rank=2&RID=0F2HSM6T013)| 98.39 | 0.0
+Tig 5|40kb|Plasmid 2|[CP014531.1](https://www.ncbi.nlm.nih.gov/nucleotide/CP014531.1?report=genbank&log$=nucltop&blast_rank=1&RID=0F5AGGB9013)| 99.98 | 0.0
+Tig 6|15.4kb|Plasmid 3|[CP014532.1](https://www.ncbi.nlm.nih.gov/nucleotide/CP014532.1?report=genbank&log$=nucltop&blast_rank=12&RID=0F5K3M83013)| 99.76 | 0.0
+Tig 7|24.3kb|Plasmid 6|[CP014535.1](https://www.ncbi.nlm.nih.gov/nucleotide/CP014535.1?report=genbank&log$=nucltop&blast_rank=2&RID=0F5UD215013)| 99.89| 0.0
+Tig 8|4kb|Plasmid 6|[CP014535.1](https://www.ncbi.nlm.nih.gov/nucleotide/CP014535.1?report=genbank&log$=nucltop&blast_rank=2&RID=0F5UD215013)| 99.89| 0.0
+Tig 9|15kb|Plasmid 5|[CP014534.1](https://www.ncbi.nlm.nih.gov/nucleotide/CP014534.1?report=genbank&log$=nucltop&blast_rank=1&RID=0F6ZT4DU016)| 99.76| 0.0
+Tig 10|4.2kb|Plasmid 6|[CP014535.1](https://www.ncbi.nlm.nih.gov/nucleotide/CP014535.1?report=genbank&log$=nucltop&blast_rank=11&RID=0F73MVGR016)| 99.74| 0.0
+
+Zhang et al. identified 6 plasmids, of which 5 were identified in this assembly. The missing plasmid (Plasmid 4) is of length approximately 17.2kb, and could possibly have been missed when sequencing, or perhaps assembled into the chromosome. 
