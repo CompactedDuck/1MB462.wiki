@@ -10,4 +10,5 @@
 ||Wrote and submitted scripts for QUAST and MUMmerplot evaluation of assemblies. rsync'd results (images, .html, .pdf) locally|
 ||PacBio assembly seems to come out on top in terms of quality measures, although neither look too hot when compared to the reference genome; PacBio has one large contig that matches the result of the paper (chromosomal genome). Although maybe this is expected as it's a long read method|
 ||Still need to BLAST the remaining contigs from PacBio to identify plasmids|
+|22/04/25|Back from Easter break. Started to run plasmid identification via blast search. The contig file was too long for NCBI blast (web based) and creating a local database would take too much storage, so I used SeqKit to split the contig file by header, and manually searched each one|
 
