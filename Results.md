@@ -47,4 +47,4 @@ Tig 8|4kb|Plasmid 6|[CP014535.1](https://www.ncbi.nlm.nih.gov/nucleotide/CP01453
 Tig 9|15kb|Plasmid 5|[CP014534.1](https://www.ncbi.nlm.nih.gov/nucleotide/CP014534.1?report=genbank&log$=nucltop&blast_rank=1&RID=0F6ZT4DU016)| 99.76| 0.0
 Tig 10|4.2kb|Plasmid 6|[CP014535.1](https://www.ncbi.nlm.nih.gov/nucleotide/CP014535.1?report=genbank&log$=nucltop&blast_rank=11&RID=0F73MVGR016)| 99.74| 0.0
 
-Zhang et al. identified 6 plasmids, of which 5 were identified in this assembly. The missing plasmid (Plasmid 4) is of length approximately 17.2kb, and could possibly have been missed when sequencing, or perhaps assembled into the chromosome. 
+Zhang et al. identified 6 plasmids, of which 5 were identified in this assembly. The missing plasmid (Plasmid 4) is of length approximately 17.2kb, and could possibly have been missed when sequencing, or perhaps assembled into another contig.
