@@ -1,5 +1,7 @@
 ## QUAST Results
-Summary statistics from the comparison of the PacBio (filename: e_faecium.contigs), and the Illumina + ONT hybrid assembly (filename: contigs) compared to the reference genome https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_900447735.1/ 
+Summary statistics from the comparison of the PacBio (filename: e_faecium.contigs), and the Illumina + ONT hybrid assembly (filename: contigs) compared to the reference genome: https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_900447735.1/ 
+
+Neither of these assemblies are perfect, but the PacBio assembly has a contig that roughly corresponds to the length of the _E. faecium_ genome
 
 Genome statistics | PacBio | Illumina + ONT
 -- | -- | --
