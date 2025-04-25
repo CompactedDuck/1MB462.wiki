@@ -15,4 +15,6 @@
 ||Scripted and ran Prokka to annotate our genome|
 ||Disaster! Looking at the headings for the contigs now, they say suggestCircular=No, it looks like Canu has assembled the contigs as linear sequences. I'm worried that this could cause issues with annotation. I wonder if this means I have to do the assembly, evaluation and annotation again...|
 |23/04/25|Found a software called [Circlator](https://github.com/sanger-pathogens/circlator/wiki) which circularises genomes using an assembly and corrected reads. Fingers crossed that fixes the assembly|
+|25/04/25|Circlator only circularised 2/10 of the contigs. Asked the TA and she said that a circular assembly is not too important for the downstream analysis. I have a feeling it will mess up any synteny comparisons, though.|
+||Synteny comparison with E. faecalis reference genome is pretty rubbish.|
 
