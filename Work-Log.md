@@ -17,4 +17,5 @@
 |23/04/25|Found a software called [Circlator](https://github.com/sanger-pathogens/circlator/wiki) which circularises genomes using an assembly and corrected reads. Fingers crossed that fixes the assembly|
 |25/04/25|Circlator only circularised 2/10 of the contigs. Asked the TA and she said that a circular assembly is not too important for the downstream analysis. I have a feeling it will mess up any synteny comparisons, though.|
 ||Downloaded [E. faecalis reference genome](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000393015.1/) from NCBI for synteny comparison. Graph looks pretty rubbish. Starting to think that the issues might arise from the genome size given to the canu assembler. I used the approximate chromosomal genome size (~2.58Gbp), but we have another ~1Gbp of plasmids as well.|
+||Will persist with using the PacBio/canu assembly as that at least as one good contig for the chromosomal genome and shows some conserved synteny with the reference genome|
 
