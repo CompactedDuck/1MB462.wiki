@@ -16,7 +16,7 @@
 ||Disaster! Looking at the headings for the contigs now, they say suggestCircular=No, it looks like Canu has assembled the contigs as linear sequences. I'm worried that this could cause issues with annotation. I wonder if this means I have to do the assembly, evaluation and annotation again...|
 |23/04/25|Found a software called [Circlator](https://github.com/sanger-pathogens/circlator/wiki) which circularises genomes using an assembly and corrected reads. Fingers crossed that fixes the assembly|
 |25/04/25|Circlator only circularised 2/10 of the contigs. Asked the TA and she said that a circular assembly is not too important for the downstream analysis. I have a feeling it will mess up any synteny comparisons, though.|
-||Downloaded [E. faecalis reference genome](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000393015.1/) from NCBI for synteny comparison. Graph looks pretty rubbish. Starting to think that the issues might arise from the genome size given to the canu assembler. I used the approximate chromosomal genome size (~2.58Gbp), but we have another ~1Gbp of plasmids as well.|
+||Downloaded [E. faecalis reference genome](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000393015.1/) from NCBI for synteny comparison. Graph looks pretty rubbish. Starting to think that the issues could have been caused by the genome size given to the canu assembler. I used the approximate chromosomal genome size (~2.58Gbp), but we have another ~1Gbp of plasmids as well.|
 ||Will persist with using the PacBio/canu assembly as that at least as one good contig for the chromosomal genome and shows some conserved synteny with the reference genome|
 |28/04/25|Ran FastQC on the provided RNA reads, they all look mostly okay. Wrote and submitted a script to run Trimmomatic on all of the RNA reads.|
-
+|09/05/25|Back at it after a short break. |
