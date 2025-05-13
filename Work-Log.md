@@ -19,4 +19,8 @@
 ||Downloaded [E. faecalis reference genome](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000393015.1/) from NCBI for synteny comparison. Graph looks pretty rubbish. Starting to think that the issues could have been caused by the genome size given to the canu assembler. I used the approximate chromosomal genome size (~2.58Gbp), but we have another ~1Gbp of plasmids as well.|
 ||Will persist with using the PacBio/canu assembly as that at least as one good contig for the chromosomal genome and shows some conserved synteny with the reference genome|
 |28/04/25|Ran FastQC on the provided RNA reads, they all look mostly okay. Wrote and submitted a script to run Trimmomatic on all of the RNA reads.|
-|09/05/25|Back at it after a short break. |
+|09/05/25|Back at it after a short break. Managed to run post trim QC. Looks very similar to pre-trim. Trimmomatic trimmed only trimmed ~0.05% of the provided reads. Will go ahead with the trimmed reads, although there's really not much in it.|
+||Ran script to align RNA reads to genome. BWA produces SAM files (massive), so these haven't been kept. Files copied to the local storage of the working node. SAM converted to BAM and only the BAM and BAI files copied back to home directory. HTSeq accepts BAM, so should be fine.|
+|10/05/25|Trying to run HTSeq, looks like there's some formatting issue with the feature .gff file. Quick google-fu suggests using gff tools to convert the .gff file to .gtf, did this on the command line.|
+|11/05/25|Looks like the issue was that the .gff also included the fasta sequences. Grep'd to find where the fasta part started, then used head to send all of the lines above it to a new clean .gff|
+|13/05/25|Zero matches from HTSeq. Looks like I forgot the -s parameter for strandedness. Here we go again.|
