@@ -24,3 +24,4 @@
 |10/05/25|Trying to run HTSeq, looks like there's some formatting issue with the feature .gff file. Quick google-fu suggests using gff tools to convert the .gff file to .gtf, did this on the command line.|
 |11/05/25|Looks like the issue was that the .gff also included the fasta sequences. Grep'd to find where the fasta part started, then used head to send all of the lines above it to a new clean .gff|
 |13/05/25|Zero matches from HTSeq. Looks like I forgot the -s parameter for strandedness. Here we go again.|
+|14/05/25|_Habemus notitia!_ -s seemed to do the trick, and we now have RNAseq counts. Copying them locally and to do DESeq in R. Note to self: Add the resulting R script to the repo.|
