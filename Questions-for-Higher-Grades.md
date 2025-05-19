@@ -47,7 +47,7 @@ Usually, one contig is expected from the nuclear genome. For prokaryotes, we may
 
 **9. Do you expect the same result between different assemblers, for the same data?**
 
-No, different assemblers use different algorithms, and have different ways of correcting reads and hadnling repeats. These can lead to different assemblers giving different results for the same data.
+No, different assemblers use different algorithms, and have different ways of correcting reads and handling repeats. These can lead to different assemblers giving different results for the same data.
 
 **10. What does it mean that coverage of a genome is 98% at depth of 40X?**
 
