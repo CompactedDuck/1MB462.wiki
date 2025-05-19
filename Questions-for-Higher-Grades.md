@@ -25,7 +25,7 @@ Read preprocessing is the processing of "cleaning" raw reads to remove unwanted 
 ## Genome and Metagenome Assembly
 **4. What does it mean to assemble genomic reads and what should the output be?**
 
-Assembling genomic reads is the process of combining overlapping reads to create contiguous fragments (contigs). The result 
+Assembling genomic reads is the process of combining overlapping reads to create contiguous fragments (contigs). The output should include a contig file in fasta format.
 
 **5. What information can you get from the plots and reports given by the assembler (if you get any)?**
 
