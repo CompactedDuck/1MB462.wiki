@@ -2,12 +2,30 @@
 ## Reads quality control
 **1. What is the structure of a FASTQ file? How is the quality of the data stored in the FASTQ files and how are paired reads identified?**
 
+A FASTQ file is a text file that stores sequences and their quality measures. Each sequence consists of 4 fields separated by line breaks;  
+* First line beginning with the @ character and containing the sequence identifier or description
+* Letters representing the raw sequence
+* Third line beginning with the + character and _optionally_ containing the same identifier or description as line 1
+* The quality measures for the sequence in the first one (ASCII characters)
+
+If data is paired, there will be a second file with the reverse reads, containing the same headers in the same order.
+
 **2. What is read preprocessing?**
+
+Read preprocessing is the processing of "cleaning" raw reads to remove unwanted sequences (adapters, primers, polyA tails), remove low quality reads, or too short reads. This may result in some information loss, but can improve the speed and quality of assembly or further analysis.
 
 **3. What parameters are of interest when looking into read quality?**
 
+* Phred/Q Score: The probability of a base being called incorrectly, Q = -10 × log10(prob. of error). Quality per site usually degrades further along the sequence.
+* Average quality per read: can identify if some reads are consistently quality
+* GC content: If we have a reference genome, we would expect our reads to have a similar GC%. Large deviations can indicate contamination or technical issues
+* Adapter content: Presence of adapters indicates trimming is required
+* Read lengths: Different sequencing technologies have different expected read lengths. Differences from the expected read length can indicate DNA/RNA degradation.
+
 ## Genome and Metagenome Assembly
 **4. What does it mean to assemble genomic reads and what should the output be?**
+
+Assembling genomic reads is the process of combining overlapping reads to create contiguous fragments (contigs). The result 
 
 **5. What information can you get from the plots and reports given by the assembler (if you get any)?**
 
