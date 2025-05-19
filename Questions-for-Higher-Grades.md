@@ -34,17 +34,28 @@ The Canu .report file contains a histogram of read lengths, a histogram of k-mer
 **6. What intermediate steps generate informative output about the assembly?**
 
 
+
 **7. How many contigs do you expect? How many do you obtain?**
 
-Usually, one contig is expected from the nuclear genome. In this case 
+Usually, one contig is expected from the nuclear genome. For prokaryotes, we may also expect some number of plasmids, each of which should have a corresponding contig. The strain of _E. faecium_ in this project has 6 plasmids, so we would expect 7 contigs (6 from plasmids, 1 from the nuclear genome). We got 10.
 
 **8. What are “contigs”, “unitigs” and “scaffolds”?**
 
+* **Contigs** are contiguous lengths of DNA that are assembled from overlapping sequencing reads. 
+* **Unitigs** are a subset of contigs, which are unambiguously assembled from the reads, they represent sequences where there is only one clear path in the assembly graph. In a De Bruijn graph they are the "maximal non-branching paths".
+* **Scaffolds** us additional information (such as paired-end reads) to link together contigs that can't be merged directly. If contigs can't be merged but are known to be close to each other, they are joined by scaffolds.
+
 **9. Do you expect the same result between different assemblers, for the same data?**
+
+No, different assemblers use different algorithms, and have different ways of correcting reads and hadnling repeats. These can lead to different assemblers giving different results for the same data.
 
 **10. What does it mean that coverage of a genome is 98% at depth of 40X?**
 
+98% coverage means that 98% of the bases have been sequenced at least once. A depth of 40X means that each sequenced base has been covered 40 times. 
+
 **11. Would you expect to see other letters than A, T, G, C in the DNA sequence of an assembly? If so, what would they mean?**
+
+Sometimes, if the assembler can't determine a base with high confidence or if there are conflicting bases in overlapping reads (due to heterozygosity, sequencing error, or low coverage) then an ambiguity code is used; the most common being N, which represents an unknown base. Other letters can also be used e.g. R represents a purine (A or G).
 
 ## Assembly evaluation
 **12. What are the measures that we can use to summarize the quality of an assembly? Name and explain at least three.**
