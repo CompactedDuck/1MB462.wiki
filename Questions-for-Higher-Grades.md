@@ -25,14 +25,18 @@ Read preprocessing is the processing of "cleaning" raw reads to remove unwanted 
 ## Genome and Metagenome Assembly
 **4. What does it mean to assemble genomic reads and what should the output be?**
 
-Assembling genomic reads is the process of combining overlapping reads to create contiguous fragments (contigs). The output should include a contig file in fasta format.
+Assembling genomic reads is the process of combining overlapping reads to create contiguous fragments (contigs). The output should at the very least include a contig file in fasta format. Canu (used for this project) also provides a .report file, files containing corrected reads, and a file containing reads that could not be assembled  
 
 **5. What information can you get from the plots and reports given by the assembler (if you get any)?**
 
+The Canu .report file contains a histogram of read lengths, a histogram of k-mers for the raw and corrected reads, a summary of corrected reads, summary of overlaps, and a summary of contig lengths.
+
 **6. What intermediate steps generate informative output about the assembly?**
+
 
 **7. How many contigs do you expect? How many do you obtain?**
 
+Usually, one contig is expected from the nuclear genome. In this case 
 
 **8. What are “contigs”, “unitigs” and “scaffolds”?**
 
