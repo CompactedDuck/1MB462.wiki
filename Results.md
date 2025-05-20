@@ -1,12 +1,18 @@
 ## Read Preprocessing
 
+Pre and post-trimming quality control reports for Illumina short reads that will be used in the hybrid genome assembly (Nanopore + Illumina)
+
 ### Pre-Trimming QC
 
 [Paired End Illumina Reads 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/01_Preprocessing/01_PreTrimQC/E745-1.L500_SZAXPI015146-56_1_clean_fastqc.html)
 
+[Paired End Illumina Reads 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/01_Preprocessing/01_PreTrimQC/E745-1.L500_SZAXPI015146-56_2_clean_fastqc.html)
 
+These look mostly pretty good, no adapters, low levels of sequence duplication, good distribution of sequence length, and GC content is expected. The Q scores for the second file indicate that there is some loss of quality for some sequences toward the end of the reads, but this is to be expected for Illumina, and should be picked up by trimming.
 
 ### Post-Trimming QC
+
+[Paired Reads 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/01_Preprocessing/02_PostTrimQC/E745-1_R1_paired_fastqc.html)
 
 ## QUAST Results
 Summary statistics from the comparison of the PacBio (filename: e_faecium.contigs), and the Illumina + ONT hybrid assembly (filename: contigs) compared to the reference genome: https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_900447735.1/ 
