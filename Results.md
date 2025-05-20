@@ -67,7 +67,43 @@ After chosing to use the PacBio assembly for the rest of the project, a synteny 
 
 ![plot_synteny](https://github.com/user-attachments/assets/c9bf88e9-aa5a-4c2b-a113-d318da1a0e18)
 
-In general, we would expect a good degree of synteny between two closely related genomes, however, given that synteny does not seem to be fully conserved between our assembly and the reference genome, it should not come as a hug surprise that there is not much to see here.
+In general, we would expect a good degree of synteny between two closely related genomes, however, given that synteny does not seem to be fully conserved between our assembly and the reference genome, it should not come as a huge surprise that there is not much to see here.
+
+# RNA Read Preprocessing 
+
+Pre and post-trimming quality control reports for Illumina RNA short reads that will be used for RNA Mapping and Differential Expression Analysis
+
+## Pre-Trimming QC
+
+### Rich Medium (Brain Heart Infusion)
+
+[BH Sample 1 - Run 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/01_QC/BH/trim_paired_ERR1797972_pass_1_fastqc.html)
+
+[BH Sample 1 - Run 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/01_QC/BH/trim_paired_ERR1797972_pass_2_fastqc.html)
+
+[BH Sample 2 - Run 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/01_QC/BH/trim_paired_ERR1797973_pass_1_fastqc.html)
+
+[BH Sample 2 - Run 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/01_QC/BH/trim_paired_ERR1797973_pass_2_fastqc.html)
+
+[BH Sample 3 - Run 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/01_QC/BH/trim_paired_ERR1797974_pass_1_fastqc.html)
+
+[BH Sample 3 - Run 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/01_QC/BH/trim_paired_ERR1797974_pass_2_fastqc.html)
+
+### Human Serum
+
+[Serum Sample 1 - Run 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/01_QC/Serum/trim_paired_ERR1797969_pass_1_fastqc.html)
+
+[Serum Sample 1 - Run 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/01_QC/Serum/trim_paired_ERR1797969_pass_2_fastqc.html)
+
+[Serum Sample 2 - Run 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/01_QC/Serum/trim_paired_ERR1797970_pass_1_fastqc.html)
+
+[Serum Sample 2 - Run 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/01_QC/Serum/trim_paired_ERR1797970_pass_2_fastqc.html)
+
+[Serum Sample 3 - Run 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/01_QC/Serum/trim_paired_ERR1797971_pass_1_fastqc.html)
+
+[Serum Sample 3 - Run 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/01_QC/Serum/trim_paired_ERR1797971_pass_2_fastqc.html)
+
+## Post-Trimming QC
 
 # Extra Analysis
 ## Plasmid Identification via BLAST
