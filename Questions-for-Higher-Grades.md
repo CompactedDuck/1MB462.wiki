@@ -37,7 +37,7 @@ The Canu .report file contains a histogram of read lengths, a histogram of k-mer
 
 **7. How many contigs do you expect? How many do you obtain?**
 
-Usually, one contig is expected from the nuclear genome. For prokaryotes, we may also expect some number of plasmids, each of which should have a corresponding contig. The strain of _E. faecium_ in this project has 6 plasmids, so we would expect 7 contigs (6 from plasmids, 1 from the nuclear genome). We got 10.
+Usually, one contig is expected per chromosome. For most prokaryotes, we would expect one chromosome plus some number of plasmids, each of which should have a corresponding contig. The strain of _E. faecium_ in this project has 6 plasmids, so we would expect 7 contigs (6 from plasmids, 1 from the bacterial chromosome). We got 10.
 
 **8. What are “contigs”, “unitigs” and “scaffolds”?**
 
