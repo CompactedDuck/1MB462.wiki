@@ -8,7 +8,7 @@ Pre and post-trimming quality control reports for Illumina short reads that will
 
 [Paired End Illumina Reads 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/01_Preprocessing/01_PreTrimQC/E745-1.L500_SZAXPI015146-56_2_clean_fastqc.html)
 
-These look mostly pretty good, no adapters, low levels of sequence duplication, good distribution of sequence length, and GC content is expected. The Q scores for the second file indicate that there is some loss of quality for some sequences toward the end of the reads, but this is to be expected for Illumina, and should be picked up by trimming.
+The FastQC reports indicate high read quality; no adapter content, low levels of sequence duplication, good distribution of sequence length, and GC content is expected. The Q scores for the second file indicate that there is some loss of quality for some sequences toward the end of the reads, but this is to be expected for Illumina, and should be picked up by trimming.
 
 ## Post-Trimming QC
 
@@ -20,11 +20,11 @@ These look mostly pretty good, no adapters, low levels of sequence duplication, 
 
 [Unpaired Reads 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/01_Preprocessing/02_PostTrimQC/E745-1_R2_unpaired_fastqc.html)
 
-As expected, the paired ends still look pretty good. There are orange warnings for sequence length distribution, which is also expected, as trimming low quality bases from the ends of the reads naturally reduces their length. Therefore we can't expect all reads to be the same length after trimming, although most of them are the "full" length of 90bp. The unpaired reads consist of reads where the other read in the pair was discarded due to low quality. If they are of good quality, we might consider incorporating them in the assembly (in addition to the paired end reads). In this instance, they are generally lower quality and won't be used going forward
+As expected, the paired ends still look pretty good after trimming. FastQC has created warnings for sequence length distribution, which is also expected, as trimming low quality bases from the ends of the reads naturally reduces their length. Therefore all reads cannot be expected to have the same length after trimming, although most of them are the "full" length of 90bp. The unpaired reads consist of reads where the other read in the pair was discarded due to low quality. If they are of good quality, we might consider incorporating them in the assembly (in addition to the paired end reads). In this instance, they are generally lower quality and won't be used in the assembly.
 
 # Assembly Evaluation
 
-After successfully running two genome assemblies, one with the Canu using the PacBio long reads, and one using SPAdes with a combination of Oxford Nanopore long reads and Illumina short reads, we evaluated them in comparison to the NCBI reference genome using QUAST and MUMmerplot.
+After successfully running two genome assemblies, one with the Canu using the PacBio long reads, and one using SPAdes with a combination of Oxford Nanopore long reads and Illumina short reads, these assemblies were evaluated in comparison to the NCBI reference genome using QUAST and MUMmerplot.
 
 ## QUAST Results
 Summary statistics from the comparison of the PacBio (filename: e_faecium.contigs), and the Illumina + ONT hybrid assembly (filename: contigs) compared to the reference genome: https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_900447735.1/ 
@@ -43,7 +43,7 @@ Contigs | 10 | 18
 Largest contig | 2762464 | 840748
 Total length | 3105849 | 3135413
 
-Digging deeper into the report indicates that neither of these assemblies are perfect; both have some errors relative to the reference genome.  Importantly, the PacBio assembly has a significantly higher N50, and a lower L50, as it contains a single contig that corresponds to the length of the _E. faecium_ genome. It also has fewer contigs than the Illumina + ONT assembly, although both assemblies have more than the 7 expected contigs for this strain of _E. faecium_. These results indicate that the PacBio assembly would be the best to use for the rest of the project. 
+Further analysis of the QUAST report indicates that neither of these assemblies are perfect; both have some errors relative to the reference genome.  Importantly, the PacBio assembly has a significantly higher N50, and a lower L50, and contains a single contig that corresponds to the length of the _E. faecium_ genome. It also has fewer contigs than the Illumina + ONT assembly, although both assemblies have more than the 7 expected contigs for this strain of _E. faecium_. These results indicate that the PacBio assembly would be the best to use for the rest of the project. 
 
 ## Synteny Comparison
 
@@ -59,15 +59,15 @@ MUMmerplot was used to visualise the alignments of the two assemblies to the ref
 
 The PacBio assembly shows a better conservation of synteny with the reference genome, indicating that it is probably a better assembly. 
 
-Based on these results, the PacBio assembly is the better assembly to use going forward. Unfortunately, the assembly is not circular, as would be expected from a bacterial genome. [Circlator](https://sanger-pathogens.github.io/circlator/) was used in an attempt to circularise the assembly, however this was unsuccessful, and the results were discarded. 
+Based on these results, the PacBio assembly is the better assembly to use for further analysis. Unfortunately, the assembly is not circular, as would be expected from a bacterial genome. [Circlator](https://sanger-pathogens.github.io/circlator/) was used in an attempt to circularise the assembly, however this was unsuccessful, and the results were discarded. 
 
 ### PacBio v. _E. faecalis_ Reference
 
-After chosing to use the PacBio assembly for the rest of the project, a synteny comparison was made to the closely related _E. faecalis_ using the [NCBI reference genome](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000393015.1/). 
+After choosing to use the PacBio assembly for the remainder of the project, a synteny comparison was made to the closely related organism _E. faecalis_ using the [NCBI reference genome](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000393015.1/). 
 
 ![plot_synteny](https://github.com/user-attachments/assets/c9bf88e9-aa5a-4c2b-a113-d318da1a0e18)
 
-In general, we would expect a good degree of synteny between two closely related genomes, however, given that synteny does not seem to be fully conserved between our assembly and the reference genome, it should not come as a huge surprise that there is not much to see here.
+Normally a high degree of synteny between two closely related genomes should be expected, however, given that synteny does not seem to be well conserved between the PacBio assembly and the _E. faecium_ reference genome, it should not come as a huge surprise that there is not much synteny between the PacBio assembly and the _E. faecalis_ reference genome. It may have been of interest to do a synteny comparison between the _E. faecium_ and _E. faecalis_ reference genomes, however there was insufficient time to do such an analysis.
 
 # RNA Read Preprocessing 
 
@@ -103,7 +103,7 @@ Pre and post-trimming quality control reports for Illumina RNA short reads that 
 
 [Serum Sample 3 - Run 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/01_QC/Serum/trim_paired_ERR1797971_pass_2_fastqc.html)
 
-In general, these look to be pretty good reads, with acceptable Q scores without and low/no adapter content. FastQC has flagged them for high levels of sequence duplication, and some sequences being overrepresented. This is to be expected with RNA-Seq data, as a highly expressed gene should mean a lot of the same RNA transcript from that gene.  
+Per the FastQC reports, these appear to be of sufficiently high quality, with acceptable Q scores without and low/no adapter content. FastQC has flagged them for high levels of sequence duplication, and some sequences being overrepresented. This is to be expected with RNA-Seq data, as a highly expressed gene should mean a lot of the RNA transcript of that gene.  
 
 ## Post-Trimming QC
 
@@ -135,8 +135,7 @@ In general, these look to be pretty good reads, with acceptable Q scores without
 
 [Serum Sample 3 - Run 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/02_pt_QC/Serum/ERR1797971_pass_2_trimmed_fastqc.html)
 
-Much the same story after trimming; most reads were kept as they were already of high quality. Flags remain for sequence duplication, but as previously discussed, this is to be expected from RNA-Seq.
-
+The quality measures remain similarly high after trimming; most reads were kept as they were of high quality. Flags remain for sequence duplication, but as previously discussed, this is to be expected from RNA-Seq.
 
 
 # Extra Analysis
