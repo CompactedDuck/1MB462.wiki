@@ -1,8 +1,8 @@
-## Read Preprocessing
+# DNA Read Preprocessing
 
 Pre and post-trimming quality control reports for Illumina short reads that will be used in the hybrid genome assembly (Nanopore + Illumina)
 
-### Pre-Trimming QC
+## Pre-Trimming QC
 
 [Paired End Illumina Reads 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/01_Preprocessing/01_PreTrimQC/E745-1.L500_SZAXPI015146-56_1_clean_fastqc.html)
 
@@ -10,7 +10,7 @@ Pre and post-trimming quality control reports for Illumina short reads that will
 
 These look mostly pretty good, no adapters, low levels of sequence duplication, good distribution of sequence length, and GC content is expected. The Q scores for the second file indicate that there is some loss of quality for some sequences toward the end of the reads, but this is to be expected for Illumina, and should be picked up by trimming.
 
-### Post-Trimming QC
+## Post-Trimming QC
 
 [Paired Reads 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/01_Preprocessing/02_PostTrimQC/E745-1_R1_paired_fastqc.html)
 
@@ -20,39 +20,46 @@ These look mostly pretty good, no adapters, low levels of sequence duplication, 
 
 [Unpaired Reads 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/01_Preprocessing/02_PostTrimQC/E745-1_R2_unpaired_fastqc.html)
 
+As expected, the paired ends still look pretty good. There are orange warnings for sequence length distribution, which is also expected, as trimming low quality bases from the ends of the reads naturally reduces their length. Therefore we can't expect all reads to be the same length after trimming, although most of them are the "full" length of 90bp. The unpaired reads consist of reads where the other read in the pair was discarded due to low quality. If they are of good quality, we might consider incorporating them in the assembly (in addition to the paired end reads). In this instance, they are generally lower quality and won't be used going forward
+
+# Assembly Evaluation
+
+After successfully running two genome assemblies, one with the Canu using the PacBio long reads, and one using SPAdes with a combination of Oxford Nanopore long reads and Illumina short reads, we evaluated them in comparison to the NCBI reference genome using QUAST and MUMmerplot.
+
 ## QUAST Results
 Summary statistics from the comparison of the PacBio (filename: e_faecium.contigs), and the Illumina + ONT hybrid assembly (filename: contigs) compared to the reference genome: https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_900447735.1/ 
+
+Summary statistics presented below, full report found [here:](https://github.com/CompactedDuck/1MB462/blob/main/analysis/03_Evaluation/QUAST/report.pdf)
 
 Genome statistics | PacBio | Illumina + ONT
 -- | -- | --
 Genome fraction (%) | 88.886 | 88.896
 Duplication ratio | 1.027 | 1.019
-Largest alignment | 163404 | 121158
-Total aligned length | 2433185 | 2413643
-NGA50 | 43337 | 43042
-LGA50 | 16 | 18
-
-Misassemblies | PacBio | Illumina + ONT
--- | -- | --
-Misassemblies | 130 | 101
-Misassembled contigs length | 2792198 | 2427308
-
-Mismatches| PacBio | Illumina + ONT
--- | -- | --
-Mismatches per 100 kbp | 405.52 | 399.66
-Indels per 100 kbp | 23.92 | 16.36
-N's per 100 kbp | 0 | 0
-
-Statistics without reference | PacBio | Illumina + ONT
--- | -- | --
+Largest alignment to ref. | 163404 | 121158
+Total aligned length to ref. | 2433185 | 2413643
+N50 | 2762464 | 488217
+L50 | 1 | 3
 Contigs | 10 | 18
 Largest contig | 2762464 | 840748
 Total length | 3105849 | 3135413
-Total length (>= 1000 bp) | 3105849 | 3134894
-Total length (>= 10000 bp) | 3097566 | 3113685
-Total length (>= 50000 bp) | 2957484 | 3050171
 
-Neither of these assemblies are perfect, but the PacBio assembly has a contig that roughly corresponds to the length of the _E. faecium_ genome, which is what we will use going forward.
+Digging deeper into the report indicates that neither of these assemblies are perfect; both have some errors relative to the reference genome.  Importantly, the PacBio assembly has a significantly higher N50, and a lower L50, as it contains a single contig that corresponds to the length of the _E. faecium_ genome. It also has fewer contigs than the Illumina + ONT assembly, although both assemblies have more than the 7 expected contigs for this strain of _E. faecium_. These results indicate that the PacBio assembly would be the best to use for the rest of the project.
+
+## MUMmerplot Synteny Comparison
+
+MUMmerplot was used to visualise the alignments of the two assemblies to the reference genome.
+
+### Illumina + Oxford Nanopore
+
+![plot_Illumina](https://github.com/user-attachments/assets/99510d39-4f62-4698-bc72-5bf6c2480721)
+
+### PacBio
+
+![plot_PacBio](https://github.com/user-attachments/assets/b422fedc-fb46-4fc3-934a-f048a5f9590d)
+
+The PacBio assembly shows a better conservation of synteny with the reference genome, indicating that it is probably a better assembly. 
+
+Based on these results, the PacBio assembly is the better assembly to use going forward. 
 
 ## BLAST Results (Plasmids)
 The PacBio Contig file contained 10 contigs of varying sizes (The first and largest of which is the bacterial chromosome). The remaining contigs were searched against the NCBI database using BLAST nt. 
