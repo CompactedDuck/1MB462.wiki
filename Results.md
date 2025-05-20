@@ -103,7 +103,41 @@ Pre and post-trimming quality control reports for Illumina RNA short reads that 
 
 [Serum Sample 3 - Run 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/01_QC/Serum/trim_paired_ERR1797971_pass_2_fastqc.html)
 
+In general, these look to be pretty good reads, with acceptable Q scores without and low/no adapter content. FastQC has flagged them for high levels of sequence duplication, and some sequences being overrepresented. This is to be expected with RNA-Seq data, as a highly expressed gene should mean a lot of the same RNA transcript from that gene.  
+
 ## Post-Trimming QC
+
+### Rich Medium (Brain Heart Infusion) 
+
+[BH Sample 1 - Run 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/02_pt_QC/BH/ERR1797972_pass_1_trimmed_fastqc.html)
+
+[BH Sample 1 - Run 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/02_pt_QC/BH/ERR1797972_pass_2_trimmed_fastqc.html)
+
+[BH Sample 2 - Run 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/02_pt_QC/BH/ERR1797973_pass_1_trimmed_fastqc.html)
+
+[BH Sample 2 - Run 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/02_pt_QC/BH/ERR1797973_pass_2_trimmed_fastqc.html)
+
+[BH Sample 3 - Run 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/02_pt_QC/BH/ERR1797974_pass_1_trimmed_fastqc.html)
+
+[BH Sample 3 - Run 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/02_pt_QC/BH/ERR1797974_pass_2_trimmed_fastqc.html)
+
+### Human Serum
+
+[Serum Sample 1 - Run 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/02_pt_QC/Serum/ERR1797969_pass_1_trimmed_fastqc.html)
+
+[Serum Sample 1 - Run 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/02_pt_QC/Serum/ERR1797969_pass_2_trimmed_fastqc.html)
+
+[Serum Sample 2 - Run 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/02_pt_QC/Serum/ERR1797970_pass_1_trimmed_fastqc.html)
+
+[Serum Sample 2 - Run 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/02_pt_QC/Serum/ERR1797970_pass_2_trimmed_fastqc.html)
+
+[Serum Sample 3 - Run 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/02_pt_QC/Serum/ERR1797971_pass_1_trimmed_fastqc.html)
+
+[Serum Sample 3 - Run 2](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/07_RNA/02_pt_QC/Serum/ERR1797971_pass_2_trimmed_fastqc.html)
+
+Much the same story after trimming; most reads were kept as they were already of high quality. Flags remain for sequence duplication, but as previously discussed, this is to be expected from RNA-Seq.
+
+
 
 # Extra Analysis
 ## Plasmid Identification via BLAST
