@@ -33,7 +33,7 @@ The Canu .report file contains a histogram of read lengths, a histogram of k-mer
 
 **6. What intermediate steps generate informative output about the assembly?**
 
-
+Canu contains steps that correct and trim reads, the logs for these steps contain information about the reads.
 
 **7. How many contigs do you expect? How many do you obtain?**
 
@@ -60,16 +60,29 @@ Sometimes, if the assembler can't determine a base with high confidence or if th
 ## Assembly evaluation
 **12. What are the measures that we can use to summarize the quality of an assembly? Name and explain at least three.**
 
+* **Number of Contigs** - The number of contiguous sequences in the assembly. A high number of contigs indicates a more fragmented, lower quality assembly. When comparing two assemblies for the same organism, the one with fewer contigs is usually better.
+* **N50** - The contig length such that using equal or longer contigs sum up to 50% of the bases in the assembly. A higher N50 indicates fewer, longer contigs and a higher quality assembly.
+* **L50** - The count of smallest number of contigs whose length sum makes up 50% of genome size. A lower L50 means that fewer, longer contigs are needed to make up half of the assembly, idnicating a higher quality assembly 
+* **BUSCO Score** - Benchmarking Universal Single-Copy Orthologs. Checking an assembly against the expected list of core genes for the species group it belongs to gives an indication of completeness. BUSCO reports the number of complete [C] (further split between single copies [S] and [D] duplicated), fragmented [F] and missing [M] genes. The presence of a high number of complete single copies genes indicates a good assembly. Conversely, low numbers of missing and fragmented genes also indicates a good assembly. High numbers of duplicated genes could indicate missassembly. 
+
 **13. How does your assembly compare with the reference assembly? What could have caused the differences?**
+
+
 
 **14. Do you think your assembly is better/worse than the public one?**
 
 ## Annotation
 **18. What is the difference between structural and functional annotation?**
 
+Structural annotation identifies the location and structure of genes and genomic elements (including exons, introns, transposable elements). Functional annotation identifies the biological function of genetic elements e.g. gene products.
+
 **19. What types of features are detected by the software? Would you trust the prediction of some features over others and why?**
 
+Prokka, used in this project, predicts protein coding genes and RNA genes in prokaryotes. BRAKER predicts protein coding genes in eukaryotes. Automated structural annotation ...............................................
+
 **20. Why is it more difficult to do the functional annotation in eukaryotic genomes?**
+
+
 
 **21. How can you evaluate the quality of the obtained functional annotation?**
 
