@@ -137,6 +137,7 @@ Per the FastQC reports, these appear to be of sufficiently high quality, with ac
 
 The quality measures remain similarly high after trimming; most reads were kept as they were of high quality. Flags remain for sequence duplication, but as previously discussed, this is to be expected from RNA-Seq.
 
+# Differential Expression
 
 # Extra Analysis
 ## Plasmid Identification via BLAST
