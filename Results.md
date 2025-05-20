@@ -43,26 +43,35 @@ Contigs | 10 | 18
 Largest contig | 2762464 | 840748
 Total length | 3105849 | 3135413
 
-Digging deeper into the report indicates that neither of these assemblies are perfect; both have some errors relative to the reference genome.  Importantly, the PacBio assembly has a significantly higher N50, and a lower L50, as it contains a single contig that corresponds to the length of the _E. faecium_ genome. It also has fewer contigs than the Illumina + ONT assembly, although both assemblies have more than the 7 expected contigs for this strain of _E. faecium_. These results indicate that the PacBio assembly would be the best to use for the rest of the project.
+Digging deeper into the report indicates that neither of these assemblies are perfect; both have some errors relative to the reference genome.  Importantly, the PacBio assembly has a significantly higher N50, and a lower L50, as it contains a single contig that corresponds to the length of the _E. faecium_ genome. It also has fewer contigs than the Illumina + ONT assembly, although both assemblies have more than the 7 expected contigs for this strain of _E. faecium_. These results indicate that the PacBio assembly would be the best to use for the rest of the project. 
 
-## MUMmerplot Synteny Comparison
+## Synteny Comparison
 
 MUMmerplot was used to visualise the alignments of the two assemblies to the reference genome.
 
-### Illumina + Oxford Nanopore
+### Illumina + Oxford Nanopore v. _E. faecium_ Reference 
 
 ![plot_Illumina](https://github.com/user-attachments/assets/99510d39-4f62-4698-bc72-5bf6c2480721)
 
-### PacBio
+### PacBio v. _E. faecium_ Reference 
 
 ![plot_PacBio](https://github.com/user-attachments/assets/b422fedc-fb46-4fc3-934a-f048a5f9590d)
 
 The PacBio assembly shows a better conservation of synteny with the reference genome, indicating that it is probably a better assembly. 
 
-Based on these results, the PacBio assembly is the better assembly to use going forward. 
+Based on these results, the PacBio assembly is the better assembly to use going forward. Unfortunately, the assembly is not circular, as would be expected from a bacterial genome. [Circlator](https://sanger-pathogens.github.io/circlator/) was used in an attempt to circularise the assembly, however this was unsuccessful, and the results were discarded. 
 
-## BLAST Results (Plasmids)
-The PacBio Contig file contained 10 contigs of varying sizes (The first and largest of which is the bacterial chromosome). The remaining contigs were searched against the NCBI database using BLAST nt. 
+### PacBio v. _E. faecalis_ Reference
+
+After chosing to use the PacBio assembly for the rest of the project, a synteny comparison was made to the closely related _E. faecalis_ using the [NCBI reference genome](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000393015.1/). 
+
+![plot_synteny](https://github.com/user-attachments/assets/c9bf88e9-aa5a-4c2b-a113-d318da1a0e18)
+
+In general, we would expect a good degree of synteny between two closely related genomes, however, given that synteny does not seem to be fully conserved between our assembly and the reference genome, it should not come as a hug surprise that there is not much to see here.
+
+# Plasmid Identification
+## BLAST Results
+The PacBio Contig file contained 10 contigs of varying sizes (The first and largest of which is the bacterial chromosome). The remaining contigs were searched against the NCBI database using BLAST nt, and the best match to _E. faecium_ strain E745 is reported below. 
 
 Contig |Query Size| BLAST Result (E. faecium, strain E745)| Accession | Percent Identity | E. value 
 ---|---|---|---|---|---
@@ -77,3 +86,4 @@ Tig 9|15kb|Plasmid 5|[CP014534.1](https://www.ncbi.nlm.nih.gov/nucleotide/CP0145
 Tig 10|4.2kb|Plasmid 6|[CP014535.1](https://www.ncbi.nlm.nih.gov/nucleotide/CP014535.1?report=genbank&log$=nucltop&blast_rank=11&RID=0F73MVGR016)| 99.74| 0.0
 
 Zhang et al. identified 6 plasmids, of which 5 were identified in this assembly. The missing plasmid (Plasmid 4) is of length approximately 17.2kb, and could possibly have been missed when sequencing, or perhaps assembled into another contig.
+
