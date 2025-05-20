@@ -69,8 +69,8 @@ After chosing to use the PacBio assembly for the rest of the project, a synteny 
 
 In general, we would expect a good degree of synteny between two closely related genomes, however, given that synteny does not seem to be fully conserved between our assembly and the reference genome, it should not come as a hug surprise that there is not much to see here.
 
-# Plasmid Identification
-## BLAST Results
+# Extra Analysis
+## Plasmid Identification via BLAST
 The PacBio Contig file contained 10 contigs of varying sizes (The first and largest of which is the bacterial chromosome). The remaining contigs were searched against the NCBI database using BLAST nt, and the best match to _E. faecium_ strain E745 is reported below. 
 
 Contig |Query Size| BLAST Result (E. faecium, strain E745)| Accession | Percent Identity | E. value 
