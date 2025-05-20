@@ -25,3 +25,4 @@
 |11/05/25|Looks like the issue was that the .gff also included the fasta sequences. Grep'd to find where the fasta part started, then used head to send all of the lines above it to a new clean .gff|
 |13/05/25|Zero matches from HTSeq. Looks like I forgot the -s parameter for strandedness. Here we go again.|
 |14/05/25|_Habemus notitia!_ -s seemed to do the trick, and we now have RNAseq counts. Copying them locally and to do DESeq in R. Note to self: Add the resulting R script to the repo.|
+|20/05/25|Crunch time! Wiki is due for submission at the end of the week, the analysis is mostly done in R, now comes the exciting part: writing the report...|
