@@ -1,6 +1,10 @@
-## Preprocessing
+## Read Preprocessing
 
 ### Pre-Trimming QC
+
+[Paired End Illumina Reads 1](https://html-preview.github.io/?url=https://github.com/CompactedDuck/1MB462/blob/main/analysis/01_Preprocessing/01_PreTrimQC/E745-1.L500_SZAXPI015146-56_1_clean_fastqc.html)
+
+
 
 ### Post-Trimming QC
 
