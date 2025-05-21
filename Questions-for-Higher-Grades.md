@@ -67,9 +67,11 @@ Sometimes, if the assembler can't determine a base with high confidence or if th
 
 **13. How does your assembly compare with the reference assembly? What could have caused the differences?**
 
-
+My assembly does not compare so well with the reference assembly. This may be because, as I have just discovered, the reference genome I have been using is a different strain than the one used in the project. It could also be caused by differences in sequencing technology, trimming parameters or assemblers.
 
 **14. Do you think your assembly is better/worse than the public one?**
+
+I think my assembly is worse than the [public one](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA295268). The public assembly has 7 contigs, one for the chromosome and one for each plasmid. My assembly has 10 contigs, and it appears that my plasmid 4 was misassembled.
 
 ## Annotation
 **18. What is the difference between structural and functional annotation?**
@@ -78,7 +80,7 @@ Structural annotation identifies the location and structure of genes and genomic
 
 **19. What types of features are detected by the software? Would you trust the prediction of some features over others and why?**
 
-Prokka, used in this project, predicts protein coding genes and RNA genes in prokaryotes. BRAKER predicts protein coding genes in eukaryotes. Automated structural annotation ...............................................
+Prokka, used in this project, predicts protein coding genes and RNA genes in prokaryotes. I would generally trust the prediction of specific, common proteins over predictions of "hypothetical proteins".
 
 **20. Why is it more difficult to do the functional annotation in eukaryotic genomes?**
 
@@ -88,6 +90,8 @@ Prokka, used in this project, predicts protein coding genes and RNA genes in pro
 
 ## Homology search
 **22. What available variants of Blast+ are out there and what type of query/database do they use?**
+
+
 **23. How relevant is the output format that you choose?**
 
 ## Mapping
