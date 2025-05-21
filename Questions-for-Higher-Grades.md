@@ -84,12 +84,15 @@ Prokka, used in this project, predicts protein coding genes and RNA genes in pro
 
 **20. Why is it more difficult to do the functional annotation in eukaryotic genomes?**
 
-
+It is difficult to do functional annotation in eukaryotic genomes because of the presence of introns, and alternate splicing. This means that even if an area of the genome contains an ORF, we cannot always tell what the resulting gene product (protein) will be without further analysis.
 
 **21. How can you evaluate the quality of the obtained functional annotation?**
 
+Use BUSCO to check if all expected genes are found in the annotation.
+
 ## Homology search
 **22. What available variants of Blast+ are out there and what type of query/database do they use?**
+
 
 
 **23. How relevant is the output format that you choose?**
