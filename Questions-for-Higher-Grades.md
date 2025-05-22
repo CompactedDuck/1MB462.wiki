@@ -145,7 +145,7 @@ After filtering out genes with insignificant adjusted p-values, the results were
 
 **34. Do you need a normalization step? What would you normalize against? Does DESeq do it?**
 
-
+Yes, a normalisation step is required. Because different samples can be sequenced at different depths, we need a way to measure the difference in expression levels caused by the samples themselves, not the sequencing. DESeq does this using a size factor, which is calculated for each sample, and is represents how "deeply" that sample was sequenced as compared to other samples.
 
 # Grade 5 Questions
 ## Reads quality control
