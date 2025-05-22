@@ -141,15 +141,19 @@ PCA shows that the samples from the classes (BH, Serum) cluster tightly at the o
 
 **33. How did you sort your differential expression results? Why?**
 
-After filtering out genes with insignificant adjusted p-values, the results were sorted by 
+After filtering out genes with insignificant adjusted p-values, the results were sorted by log2FoldChange. 
 
 **34. Do you need a normalization step? What would you normalize against? Does DESeq do it?**
+
+
 
 # Grade 5 Questions
 ## Reads quality control
 **1. How is the quality of your data?**
 
 **2. How important is read preprocessing for downstream analyses and why?**
+
+Read preprocessing is **extremely** important for downstream analyses. Failure to remove adapter sequences (adapter contamination), or to remove low quality bases can lead to misassembles or fragmented assemblies. Trimming is also idempotent, that is, if a sequence is trimmed using a certain quality threshold, trimming again with the same parameters should not lead to any further information loss.
 
 **3. What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?**
 
@@ -165,7 +169,11 @@ After filtering out genes with insignificant adjusted p-values, the results were
 ## Genome and Metagenome Assembly
 **8. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?**
 
+K-mers are are substrings of a uniform length (k), which are used to find overlaps and create contigs. Choosing small k-mers makes the assembly faster and reduces the effect of sequencing errors, but also makes it more difficult to resolve repeats. Large k-mers are better at resolving repeated regions, but require more computational resources. Increasing k-mer size also increases the chance that k-1 overlaps will not be found, leading to more contigs and a fragmented assembly.
+
 **9. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?**
+
+This step aligns all of the input sequences against each other to find overlaps, and then uses the overlaps to generate consensus sequences. With sufficient coverage, this can compensate for occasional sequencing errors.
 
 ## Annotation
 **10. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?**
