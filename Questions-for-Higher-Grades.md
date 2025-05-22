@@ -180,6 +180,10 @@ This step aligns all of the input sequences against each other to find overlaps,
 
 **11. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?**
 
+When annotation software detects a large ORF that does not correspond to a protein in a database, it is annotated as a 'hypothetical protein'. That is, it has some features that could characterise a protein (start codon with sufficient space before a stop codon), but there is no evidence of a protein that corresponds to that sequence. 
+
+To deal with this, if I had the time, I would use blast to try to find distantly related homologues, or use a domain homology search to try to identify conserved domains that may give some hints as to what family the protein belongs to.
+
 ## Homology search
 **14. What is the e-value and the bitscore? How do they relate to your database’s size? Do we expect low or high values of e-values and bitscores for the best blast matches?**
 
