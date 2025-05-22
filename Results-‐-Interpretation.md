@@ -8,4 +8,4 @@ purC | Phosphoribosylaminoimidazole-succinocarboxamide synthase | 9.018357117 | 
 purL | Phosphoribosylformylglycinamidine synthase subunit PurL | 8.920193367 | 2.87E-90
 purF | Amidophosphoribosyltransferase | 8.783760984 | 2.59E-156
 
-All 5 of these genes were identified by Zhang et. al
+All 5 of these genes were identified by Zhang et. al in the paper as being highly expressed in serum. 
