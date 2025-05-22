@@ -113,7 +113,7 @@ I used browser-based blast to search for plasmids, the default results contained
 
 SAM (Sequence Alignment Map) files are text files which store information about how reads map to a reference. Each row corresponds to an individual read and the columns tell us the position the read maps to in the reference sequence, as well as other information such as the quality of the mapping, and any gaps (insertions or deletions) between the read and the reference.
 
-BAM (Binary Alignment Map) files hold the same information as SAM files, but in a compressed binary format. While this means they are not human readable, they take up much less disk space than SAM files, which can be very "bulky"
+BAM (Binary Alignment Map) files hold the same information as SAM files, but in a compressed binary format. While this means they are not human readable, they take up much less disk space than SAM files, which can be very "bulky".
 
 **26. What percentage of your reads map back to your contigs? Why do you think that is?**
 
@@ -121,13 +121,19 @@ BAM (Binary Alignment Map) files hold the same information as SAM files, but in 
 
 **27. What do you interpret from your read coverage differences across the genome?**
 
+
+
 **28. Do you see big differences between replicates?**
+
+
 
 ## Read counting
 **30. What is the distribution of the counts per gene (plot a histogram of read. counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed?**
 
 ## Expression analyses
 **31. If your expression results differ from those in the published article, why could it be?**
+
+Our top 5 genes most expressed genes were the same as the published article. Variations could be caused by a number of factors. Including the way the RNA is collected from the samples, the library preparation, and if we are using multiple biological replicates, there can be random variation in the transcriptome for between cells or organisms.
 
 **32. How do the different samples and replicates cluster together?**
 
@@ -177,7 +183,11 @@ After filtering out genes with insignificant adjusted p-values, the results were
 ## Expression analyses
 **17. What effect and implications does the p-value selection have on the expression results?**
 
+The choice of p-value controls the rate of false positives in the expression analysis. A higher p-value means accepting more false positives, but reducing the number of false negatives. A lower p-value means accepting fewer false positives, but increasing the number of false negatives. Lower p-values will result in a smaller, more conservative list of expressed genes, but might result in missing some "truly" differentially expressed genes.
+
 **18. What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?**
+
+The q-value is the minimum false discovery rate. It functions like a p-value that has been adjusted for multiple testing. Since there are many "tests" being conducted in the DE analysis (one for each gene), the q-value should be used to determine if the result is significantly significant. 
 
 **19. What would you do to increase the statistical power of your expression**
 
