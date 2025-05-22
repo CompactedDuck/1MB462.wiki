@@ -175,10 +175,20 @@ After filtering out genes with insignificant adjusted p-values, the results were
 ## Homology search
 **14. What is the e-value and the bitscore? How do they relate to your database’s size? Do we expect low or high values of e-values and bitscores for the best blast matches?**
 
+For a given query result, the e-value is the number of hits that would be expected to be found by random chance in a database. The e-value is given by E = m x n/(2^(bitscore)), where m is the length of the query, and n is the total length (sum) of the all sequences in the database.
+
+For a query result, the bitscore is the the required size of the database that would be large enough to contain the query sequence by random chance.
+
+As a database's size increases, the probability of random matches increases, causing the e-value to increase. Database size has no effect on bitscore. The best blast matches should have low e-values and high bitscores.
+
 ## Mapping
 **15. What can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
 
+Issues with mapping could be caused by issues with reads (sequencing errors, failure to remove adapters, low quality reads), but could also be caused by not using a splice-aware mapper. The presence of introns in eukaryotic genomes mean that mapping issues would be much more likely to occur due to splicing, especially if there is alternative splicing. 
+
 **16. Why can there be reads that don’t align to genes? How does that relate to the type of sequencing data you are mapping?**
+
+Reads could come from non-coding RNAs. A low quality assembly that is missing some genes may also result in reads failing to map. Multimapping reads (from repeated regions or paralogs) may also be discarded by mappers meaning they "fail" to map. 
 
 ## Expression analyses
 **17. What effect and implications does the p-value selection have on the expression results?**
@@ -191,3 +201,4 @@ The q-value is the minimum false discovery rate. It functions like a p-value tha
 
 **19. What would you do to increase the statistical power of your expression**
 
+If I had the funds, I would increase the number of samples processed, by increasing the number of biological replicates. When doing so, it is important to ensure that the groups remain balance, and to design the sequencing experiment in such a way as to reduce batch effects (control for environmental factors when culturing cells, and randomise lanes for samples during sequencing).
