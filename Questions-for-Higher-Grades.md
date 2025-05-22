@@ -88,19 +88,36 @@ It is difficult to do functional annotation in eukaryotic genomes because of the
 
 **21. How can you evaluate the quality of the obtained functional annotation?**
 
-Use BUSCO to check if all expected genes are found in the annotation.
+Use BUSCO to check if all expected genes are found in the annotation. Check annotations of interest agains reliable references. 
 
 ## Homology search
 **22. What available variants of Blast+ are out there and what type of query/database do they use?**
 
+There are several variants of Blast+ as described below
 
+|Variant|Query|Database|Description|
+|-------|-----|--------|-----------|
+|blastn|Nucleotide|Nucleotides|Searches a nucleotide sequence against a nucleotide database| 
+|blastp|Protein|Proteins|Searches a protein sequence against a protein database|
+|blastx|Nucleotide|Proteins|Searches a translated nucleotide sequence against a protein database| 
+|tblastn|Protein|Nucleotides|Searches a translated protein sequence against a nucleotide database| 
+
+Browser based blast variants have a number of databases to chose from. E.g. when running blastn a user can search the core nucleotide database, Reference RNA Sequences database, RefSeq Genomes database, and so on. It is also possible to restrict a query to results from a particular species, and to download reference databases or create custom databases to use with command line blast.
 
 **23. How relevant is the output format that you choose?**
+
+I used browser-based blast to search for plasmids, the default results contained all of the information I required.
 
 ## Mapping
 **25. What are SAM files and what information can we find in them? How are BAM files different from SAM files and why do we always want to have BAM instead of SAM files?**
 
+SAM (Sequence Alignment Map) files are text files which store information about how reads map to a reference. Each row corresponds to an individual read and the columns tell us the position the read maps to in the reference sequence, as well as other information such as the quality of the mapping, and any gaps (insertions or deletions) between the read and the reference.
+
+BAM (Binary Alignment Map) files hold the same information as SAM files, but in a compressed binary format. While this means they are not human readable, they take up much less disk space than SAM files, which can be very "bulky"
+
 **26. What percentage of your reads map back to your contigs? Why do you think that is?**
+
+
 
 **27. What do you interpret from your read coverage differences across the genome?**
 
@@ -114,7 +131,11 @@ Use BUSCO to check if all expected genes are found in the annotation.
 
 **32. How do the different samples and replicates cluster together?**
 
+PCA shows that the samples from the classes (BH, Serum) cluster tightly at the opposite ends of PC1 (PC1 explains 100% of variation). This would indicate that the BH samples are all very similar to each other, and the Serum samples are also similar to each other.
+
 **33. How did you sort your differential expression results? Why?**
+
+After filtering out genes with insignificant adjusted p-values, the results were sorted by 
 
 **34. Do you need a normalization step? What would you normalize against? Does DESeq do it?**
 
