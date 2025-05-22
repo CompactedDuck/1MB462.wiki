@@ -1,4 +1,4 @@
-Welcome to the 1MB462 wiki!
+Welcome to the 1MB462 - Genome Analysis wiki!
 
 Here you can find links (also in the sidebar) to the following pages
 
