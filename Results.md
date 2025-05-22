@@ -139,6 +139,45 @@ The quality measures remain similarly high after trimming; most reads were kept 
 
 # Differential Expression
 
+## MA Plot
+
+![MA Plot](https://github.com/user-attachments/assets/7bc94509-4013-4f30-8e41-b7ccee275bd6)
+
+## Volcano Plot
+
+![Volcano Plot](https://github.com/user-attachments/assets/ed34d5c7-25f3-414b-9e1d-e019895ed00c)
+
+## Statistics
+
+|Category|Gene Count|Percentage of Total Genes|
+|--------|----------|-------------------------|
+|Total genes|2989|100%|
+|Genes with significant (q <0.001) change in expression|1987|66.48%|
+|Genes with significant change in expression and and fold change in expression of >2 or <0.5|1208|40.41%|
+
+105 genes were excluded due to missing (NA) value, meaning DESeq did not compute any relevant statistics.
+
+## Most Differentially Expressed Genes
+### Brain Heart Infusion (Rich Medium)
+
+|Gene|Product|Log2FoldChange|Adjusted p-value|
+|----|-------|--------------|----------------|
+|lacS|Lactose permease|-6.066216683|2.32E-207|
+|lacC_1|Tagatose-6-phosphate kinase|-6.039536873|0|
+|acpA|Acyl carrier protein|-5.712086066|0|
+|fabD|Malonyl CoA-acyl carrier protein transacylase|-5.648593684|0|
+|fruA_1|PTS system fructose-specific EIIABC component|-5.508444955|0|
+
+### Human Serum
+
+|Gene|Product|Log2FoldChange|Adjusted p-value|
+|----|-------|--------------|----------------|
+|purS|Phosphoribosylformylglycinamidine synthase subunit PurS|9.400404557|2.48E-295|
+|purQ|Phosphoribosylformylglycinamidine synthase subunit PurQ|9.147514458|6.50E-74|
+|purC|Phosphoribosylaminoimidazole-succinocarboxamide synthase|9.018357117|1.49E-118|
+|purL|Phosphoribosylformylglycinamidine synthase subunit PurL|8.920193367|2.87E-90|
+|purF|Amidophosphoribosyltransferase|8.783760984|2.59E-156|
+
 # Extra Analysis
 ## Plasmid Identification via BLAST
 The PacBio Contig file contained 10 contigs of varying sizes (The first and largest of which is the bacterial chromosome). The remaining contigs were searched against the NCBI database using BLAST nt, and the best match to _E. faecium_ strain E745 is reported below. 
