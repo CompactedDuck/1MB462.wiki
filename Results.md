@@ -143,7 +143,10 @@ The quality measures remain similarly high after trimming; most reads were kept 
 
 ![MA Plot](https://github.com/user-attachments/assets/7bc94509-4013-4f30-8e41-b7ccee275bd6)
 
+The MA plot shows a lot of genes that are differentially expressed between the two conditions (BH/Serum) indicating that many genes are involved in the growth of _E. faecium_ in human serum
+
 ## Volcano Plot
+Top 5 most differentially under each condition labelled.
 
 ![Volcano Plot](https://github.com/user-attachments/assets/ed34d5c7-25f3-414b-9e1d-e019895ed00c)
 
