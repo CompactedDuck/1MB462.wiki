@@ -32,15 +32,15 @@ Time permitting, additional goals:
 |Mapping|RNA Quality Control|FastQC|.fastq|.html|0:10|Annotation|02/05/25|
 |Mapping|RNA Preprocessing|Trimmomatic|.fastq|.fastq|0:50|Annotation|02/05/25|
 |Mapping|Trimmed RNA Quality Contol|FastQC|.fastq|.html|0:10|Annotation|02/05/25|
-|Mapping|RNA Mapping|BWA|.fa|.sai|0:45|Annotation|09/05/25|
+|Mapping|RNA Mapping|BWA|.fa|.sai, .sam|0:45|Annotation|09/05/25|
 
 
 ### Differential Expression
 |Step|Process|Software|Input|Output|Estimated Time(H:MM)|Prerequisites|Target Completion Date|
 |----|-------|--------|-----|------|-------------------:|------------:|---------------------:|
-|Differential Expression|Indexing and Sorting|SAMtools|||0:10|Mapping|09/05/25|
-|Differential Expression|Read Counting|Htseq|||7:00|Mapping|14/05/25|
-|Differential Expression|Differential Expression|DESeq2|||Unknown|Mapping|21/05/25|
+|Differential Expression|Indexing and Sorting|SAMtools|.sam|.bam|0:10|Mapping|09/05/25|
+|Differential Expression|Read Counting|Htseq|.bam|.txt|7:00|Mapping|14/05/25|
+|Differential Expression|Differential Expression|DESeq2|.txt|.csv, .png|Unknown|Mapping|21/05/25|
 
 ## Data Management
 * **Maintain strict separation of code/scripts and data**
