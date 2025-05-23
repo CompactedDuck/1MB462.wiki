@@ -19,7 +19,7 @@ Time permitting, additional goals:
 |Preprocessing|Trimmed Read Quality Control (Illumina)|FastQC|.fastq|.html|0:10||07/04/25|
 |Assembly|Genome Assembly (PacBio)|Canu|.fastq|.fasta|4:30|Preprocessing|07/04/25|
 |Assembly|Genome Assembly (Illumina + Nanopore)|Spades|.fastq|.fastq|2:00|Preprocessing|07/04/25|
-|Assembly|Plasmid Identification||||0:30|Preprocessing|10/4/25|
+|Assembly|Plasmid Identification|Blast (web browser)|||0:30|Preprocessing|10/4/25|
 |Annotation|Synteny Comparison|MUMmerplot|.fastq|.tsv, .txt, .html|0:30|Preprocessing|10/04/25|
 |Assembly|Assembly Evaluations*|QUAST, MUMmerplot|.fastq|.tsv, .txt, .html|0:30|Preprocessing|10/4/25|
 
