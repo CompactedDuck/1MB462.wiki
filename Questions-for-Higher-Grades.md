@@ -184,6 +184,12 @@ The quality looks good after trimming, and there is an improvement in the Q scor
 
 **7. What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why?**
 
+I used the following parameters:
+
+LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15
+
+After looking online, these seemed to be common default parameters. Since the reads were generally high quality, I could have probably raised the quality threshold for the sliding window to 20.
+
 ## Genome and Metagenome Assembly
 **8. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?**
 
