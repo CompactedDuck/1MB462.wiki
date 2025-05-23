@@ -130,6 +130,10 @@ BAM (Binary Alignment Map) files hold the same information as SAM files, but in 
 ## Read counting
 **30. What is the distribution of the counts per gene (plot a histogram of read. counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed?**
 
+![image](https://github.com/user-attachments/assets/3592ef7e-c0e8-40d1-b30d-b496fc9aeea8)
+
+The (truncated) histogram of gene counts in BH sample 1 would indicate that most genes are not expressed, or have very few transcripts. It is difficult to say if a gene with only one or two mapped transcripts is truly expressed. However, using a normalisation, e.g. converting counts to Transcripts Per Million, would allow a better comparison within samples. 
+
 ## Expression analyses
 **31. If your expression results differ from those in the published article, why could it be?**
 
@@ -151,18 +155,32 @@ Yes, a normalisation step is required. Because different samples can be sequence
 ## Reads quality control
 **1. How is the quality of your data?**
 
+The FastQC reports for the paired end Illumina reads used in the SPAdes assembly indicate high read quality. FastQC found no adapter content, low levels of sequence duplication, good distribution of sequence length, epected GC content. The Q scores for the second file indicate that there is some loss of quality for some sequences toward the end of the reads, but this is to be expected for Illumina, and should be picked up by trimming.
+
 **2. How important is read preprocessing for downstream analyses and why?**
 
 Read preprocessing is **extremely** important for downstream analyses. Failure to remove adapter sequences (adapter contamination), or to remove low quality bases can lead to misassembles or fragmented assemblies. Trimming is also idempotent, that is, if a sequence is trimmed using a certain quality threshold, trimming again with the same parameters should not lead to any further information loss.
 
 **3. What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?**
 
+Fails can be caused by adapter contamination (Adapter Content), sample contamination (Per Sequence GC Content), poor library prep (Sequence Duplication Levels, Overrepresented Sequences) and more. These can all cause problems in subsequent analyses, contamination and low quality reads can lead to misassembles, and duplicated/overrepresented sequences can distort results in expression analyses.
+
 ## Reads preprocessing
 **4. How many reads have been discarded after trimming?**
 
+Paired end Illumina reads used in the SPAdes assembly
+
+|Pre-trimming Sequences|Post-trimming Sequences|Number of reads discarded|
+|----------------------|-----------------------|-------------------------|
+|1666667|1594759|71908|
+
 **5. How can this affect your future analyses and results?**
 
+In general, trimming represents a loss of information, so subsequent analyses (assembly, mapping) will have less information to work with, which could mean some discoveries are missed. However, the idea of trimming (beyond removing adapters) is to remove low quality bases/sequences, which should mean further analyses are more accurate. Good trimming is about keeping as much information as possible, while ensuring that we can trust the results of further analyses. 
+
 **6. How is the quality of your data after trimming?**
+
+The quality looks good after trimming, and there is an improvement in the Q score distributions at the end of the reads in the second file. There are FastQC warnings for sequence length distribution, which were not present before. This is caused by the trimming low quality bases from the ends of the reads, reduces their length. Therefore, after trimming the reads are no longer of uniform length, although most are still the original length.
 
 **7. What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why?**
 
