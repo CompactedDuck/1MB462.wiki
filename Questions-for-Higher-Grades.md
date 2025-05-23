@@ -188,7 +188,7 @@ I used the following parameters:
 
 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15
 
-After looking online, these seemed to be common default parameters. Since the reads were generally high quality, I could have probably raised the quality threshold for the sliding window to 20.
+After looking online, these seemed to be reasonable default parameters. Since the supplied reads were generally of high quality, and there weren't too many poor quality reads at the ends of sequences, I think the leading and trailing parameters were reasonable but I could have probably raised the quality threshold for the sliding window to 20 without losing too many more reads.
 
 ## Genome and Metagenome Assembly
 **8. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?**
