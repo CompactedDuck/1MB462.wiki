@@ -84,9 +84,30 @@ Inspection of the .txt file created by Prokka gives some basic annotation statis
 |tRNA|70|
 |tmRNA|1|
 
-These appear satisfactory; Zhang et al. predicted 3095 coding sequences (CDS) vs. 3094 in this assembly. 
+These appear satisfactory; Zhang et al. predicted 3095 coding sequences (CDS) vs. 3094 in this assembly. This means the assembly will likely be useful for further analysis, as it indicates a high level of gene coverage. 
 
+## CDS per Contig
 
+The linux commands _grep_ and _awk_ were used on the .gff annotation file to find the total number of predicted CDS per contig.
+
+|Contig Name|CDS count|
+|-----------|---------|
+|tig00000001|2692|
+|tig00000002|197|
+|tig00000003|46|
+|tig00000004|28|
+|tig00000005|49|
+|tig00000006|19|
+|tig00000007|32|
+|tig00000008|8|
+|tig00000009|19|
+|tig00000010|4|
+
+tig00000001 is the largest contig, was assumed to be the bacterial chromosomome in Assembly valuation. This further supports that assumption. There are also no contigs which have no CDS have been predicted; a further indication of a high level of coverage.
+
+## Prediction of hypothetical proteins
+
+_grep_ was also used to check the number of CDS that were labelled as "hypothetical proteins". That is, locations having the structural features of a gene, but whose sequences do not match the structure of a known protein in the database used for annotation. In total 1363 CDS were annotated as hypothetical proteins. This represents 44% of the 3094 predicted CDS. This is a fairly number, but not entirely unexpected for prokaryote annotations, especially non-model organisms such as _E. faecium_. Resolving all of these hypothetical proteins is oustide the scope of this current project, however some may require further investigated if they are highly differentially expressed.
 
 # RNA Read Preprocessing 
 
