@@ -27,3 +27,4 @@
 |14/05/25|_Habemus notitia!_ -s seemed to do the trick, and we now have RNAseq counts. Copying them locally and to do DESeq in R. Note to self: Add the resulting R script to the repo.|
 |20/05/25|Crunch time! Wiki is due for submission at the end of the week, the analysis is mostly done in R, now comes the exciting part, writing the report...|
 |23/05/25|It's done, and so am I. A few of the optional questions relate to mapping, and I discarded the .sam files to save space. I could open the .bams with samtools and try to get the answers, but I am not sure if I will have enough time in the next 60 minutes to do so.|
+|25/05/25|Whoops! Just checked my grades and I've forgoten to add results from annotation! Luckily I have an opportunity to do so before presenting on Wednesday. Fixing today.|
