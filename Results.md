@@ -69,6 +69,25 @@ After choosing to use the PacBio assembly for the remainder of the project, a sy
 
 Normally a high degree of synteny between two closely related genomes should be expected, however, given that synteny does not seem to be well conserved between the PacBio assembly and the _E. faecium_ reference genome, it should not come as a huge surprise that there is not much synteny between the PacBio assembly and the _E. faecalis_ reference genome. It may have been of interest to do a synteny comparison between the _E. faecium_ and _E. faecalis_ reference genomes, however there was insufficient time to do such an analysis.
 
+# Assembly Annotation
+
+## Basic Statistics
+
+Inspection of the .txt file created by Prokka gives some basic annotation statistics as follows:
+
+|Feature|Count|
+|-------|-----|
+|Contigs|10|
+|Bases|3105849|
+|CDS|3094|
+|rRNA|18|
+|tRNA|70|
+|tmRNA|1|
+
+These appear satisfactory; Zhang et al. predicted 3095 coding sequences (CDS) vs. 3094 in this assembly. 
+
+
+
 # RNA Read Preprocessing 
 
 Pre and post-trimming quality control reports for Illumina RNA short reads that will be used for RNA Mapping and Differential Expression Analysis
